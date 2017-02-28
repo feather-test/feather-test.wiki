@@ -1,4 +1,4 @@
-> Use [mock-require](https://github.com/boblauer/mock-require) in your specs
+> FeatherTest already includes [require-cache-mock](https://github.com/seebigs/require-cache-mock) for use in your specs
 
 ## Example Project
 ```
@@ -13,10 +13,8 @@ myProject/
 
 ### test/spec.js
 ```js
-var mock = require('mock-require');
-
 // configure your mocks
-mock('../src/subdir/two.js', { name: 'mocked' });
+require.cache.mock('../src/subdir/two.js', { name: 'mocked' });
 
 // require resources as usual
 var one = require('../src/one.js');
@@ -27,7 +25,7 @@ describe('two.js should be mocked', function (expect) {
 });
 
 // be sure to disable mocks for subsequent spec files
-mock.stopAll();
+require.cache.mock.stopAll();
 ```
 
 ### src/one.js
